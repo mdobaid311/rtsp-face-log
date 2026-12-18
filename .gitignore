@@ -1,0 +1,15 @@
+# Your settings (has the camera address and password)
+config.toml
+
+# Faces and logs stay on your computer
+data/
+known_faces/*
+!known_faces/README.txt
+models/*.onnx
+models/*.part
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc

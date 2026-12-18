@@ -1,0 +1,37 @@
+# Copy this file to config.toml and edit it. config.toml is ignored by git,
+# so your camera password never ends up on GitHub.
+
+[camera]
+# Your camera's RTSP address. Examples:
+#   Hikvision:  rtsp://admin:PASSWORD@192.168.1.64:554/Streaming/Channels/101
+#   Dahua/CP Plus: rtsp://admin:PASSWORD@192.168.1.108:554/cam/realmonitor?channel=1&subtype=0
+#   TP-Link Tapo: rtsp://USER:PASSWORD@192.168.1.50:554/stream1
+# You can also leave the password out of this file and use an environment
+# variable: rtsp://admin:${CAM_PASSWORD}@192.168.1.64:554/... (set CAM_PASSWORD
+# in Windows), or set FACELOG_RTSP_URL to the whole address.
+# For testing: "0" uses the PC's webcam, or give a path to a video file.
+source = "rtsp://admin:PASSWORD@192.168.1.64:554/Streaming/Channels/101"
+name = "front-door"            # written in each log row
+rtsp_transport = "tcp"         # "tcp" is the most reliable; try "udp" if tcp fails
+process_every_n_frames = 3     # recognise on every 3rd frame (lower = more CPU)
+reconnect_delay_seconds = 5
+
+[recognition]
+match_threshold = 0.40         # 0..1; higher = stricter. OpenCV suggests 0.363.
+detection_score = 0.80         # how sure the detector must be that it's a face
+min_face_size = 60             # ignore faces smaller than this many pixels
+detection_width = 960          # big frames are shrunk to this width for detection
+confirm_frames = 2             # a face must be seen in this many processed frames
+
+[logging]
+cooldown_seconds = 300         # someone must be out of view this long to be logged again
+save_full_frame = true         # also save the whole camera frame with each entry
+max_snapshots_per_unknown = 20
+
+[paths]
+known_faces = "known_faces"    # one folder per person, with their photos
+data = "data"                  # log, snapshots and unknown faces go here
+models = "models"
+
+[display]
+show_window = true             # live video window with names drawn on it
