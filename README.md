@@ -144,3 +144,4 @@ setup.bat / start.bat Windows helpers
 
 Models: [YuNet](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) and
 [SFace](https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface) from the OpenCV model zoo. Each model page lists its license.
+# rtsp-face-log
